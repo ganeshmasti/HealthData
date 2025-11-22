@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Global Healthcare Cost Heat Map 2025</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #0f1419;
+        }
+        h1 {
+            color: #ffffff;
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: #94a3b8;
+            text-align: center;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+        #map {
+            width: 100%;
+            height: 700px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Global Healthcare Cost Disparity Map 2025</h1>
+    <div class="subtitle">Healthcare Spending Per Capita - Hover over countries for details</div>
+    <div id="map"></div>
+
+    <script>
+        var data = [{
+            type: 'choropleth',
+            locations: ['USA', 'NOR', 'CHE', 'NLD', 'AUT', 'LUX', 'BEL', 'AUS', 'FRA', 'CAN', 'DEU', 'GBR', 'KOR', 'ITA', 'ESP', 'PRT', 'POL', 'MEX', 'TUR', 'THA', 'MYS', 'IND', 'PHL', 'BGD', 'PAK', 'GEO', 'COL', 'BRA', 'ARG', 'CHL', 'CRI', 'ARE', 'SAU', 'EGY', 'ZAF', 'CHN', 'JPN', 'SGP', 'IDN', 'VNM', 'RUS', 'UKR', 'ROU', 'HUN', 'CZE', 'ISR', 'GRC', 'IRL', 'SWE', 'DNK'],
+            z: [12474, 8693, 8049, 7358, 7275, 6956, 6600, 6597, 6517, 6207, 6191, 5139, 3124, 3066, 4462, 2586, 1225, 1181, 1828, 1107, 1281, 273, 178, 179, 179, 484, 1674, 1850, 1950, 2200, 1500, 2800, 2400, 600, 1200, 980, 4823, 4260, 380, 420, 1580, 450, 1100, 1850, 2200, 3200, 2150, 5800, 7200, 6800],
+            text: ['United States', 'Norway', 'Switzerland', 'Netherlands', 'Austria', 'Luxembourg', 'Belgium', 'Australia', 'France', 'Canada', 'Germany', 'United Kingdom', 'South Korea', 'Italy', 'Spain', 'Portugal', 'Poland', 'Mexico', 'Turkey', 'Thailand', 'Malaysia', 'India', 'Philippines', 'Bangladesh', 'Pakistan', 'Georgia', 'Colombia', 'Brazil', 'Argentina', 'Chile', 'Costa Rica', 'United Arab Emirates', 'Saudi Arabia', 'Egypt', 'South Africa', 'China', 'Japan', 'Singapore', 'Indonesia', 'Vietnam', 'Russia', 'Ukraine', 'Romania', 'Hungary', 'Czech Republic', 'Israel', 'Greece', 'Ireland', 'Sweden', 'Denmark'],
+            customdata: [['United States', 12474, 0, 'No', 'All'], ['Norway', 8693, -30, 'No', 'All'], ['Switzerland', 8049, -35, 'Yes', 'Specialized care'], ['Netherlands', 7358, -41, 'No', 'All'], ['Austria', 7275, -42, 'No', 'All'], ['Luxembourg', 6956, -44, 'No', 'All'], ['Belgium', 6600, -47, 'No', 'All'], ['Australia', 6597, -47, 'No', 'All'], ['France', 6517, -48, 'No', 'All'], ['Canada', 6207, -50, 'No', 'All'], ['Germany', 6191, -50, 'Yes', 'Cardiac, Orthopedic'], ['United Kingdom', 5139, -59, 'No', 'All'], ['South Korea', 3124, -75, 'Yes', 'Cosmetic, Dental'], ['Italy', 3066, -75, 'No', 'All'], ['Spain', 4462, -64, 'Yes', 'Cosmetic, IVF'], ['Portugal', 2586, -79, 'No', 'Dental'], ['Poland', 1225, -90, 'No', 'All'], ['Mexico', 1181, -91, 'Yes', 'Dental, Cosmetic'], ['Turkey', 1828, -85, 'Yes', 'Hair transplant, Dental'], ['Thailand', 1107, -91, 'Yes', 'Cardiac, Orthopedic, Cosmetic'], ['Malaysia', 1281, -90, 'Yes', 'Cardiac, Dental'], ['India', 273, -98, 'Yes', 'Cardiac, Orthopedic, IVF'], ['Philippines', 178, -99, 'Yes', 'Dental, Cosmetic'], ['Bangladesh', 179, -99, 'No', 'All'], ['Pakistan', 179, -99, 'No', 'All'], ['Georgia', 484, -96, 'Yes', 'Dental, Cosmetic'], ['Colombia', 1674, -87, 'Yes', 'Cosmetic, Dental'], ['Brazil', 1850, -85, 'Yes', 'Cosmetic'], ['Argentina', 1950, -84, 'No', 'All'], ['Chile', 2200, -82, 'No', 'All'], ['Costa Rica', 1500, -88, 'Yes', 'Dental, Cosmetic'], ['United Arab Emirates', 2800, -78, 'Yes', 'Cosmetic, Fertility'], ['Saudi Arabia', 2400, -81, 'No', 'All'], ['Egypt', 600, -95, 'No', 'All'], ['South Africa', 1200, -90, 'No', 'All'], ['China', 980, -92, 'No', 'All'], ['Japan', 4823, -61, 'No', 'All'], ['Singapore', 4260, -66, 'Yes', 'Advanced diagnostics'], ['Indonesia', 380, -97, 'No', 'All'], ['Vietnam', 420, -97, 'No', 'All'], ['Russia', 1580, -87, 'No', 'All'], ['Ukraine', 450, -96, 'No', 'All'], ['Romania', 1100, -91, 'No', 'All'], ['Hungary', 1850, -85, 'No', 'All'], ['Czech Republic', 2200, -82, 'No', 'All'], ['Israel', 3200, -74, 'No', 'All'], ['Greece', 2150, -83, 'No', 'All'], ['Ireland', 5800, -54, 'No', 'All'], ['Sweden', 7200, -42, 'No', 'All'], ['Denmark', 6800, -46, 'No', 'All']],
+            hovertemplate: '<b>%{customdata[0]}</b><br>' +
+                          'Healthcare Cost: $%{customdata[1]:,.0f} per capita<br>' +
+                          'Savings vs US: %{customdata[2]}%<br>' +
+                          'Medical Tourism Hub: %{customdata[3]}<br>' +
+                          'Top Procedures: %{customdata[4]}<br>' +
+                          '<extra></extra>',
+            colorscale: [
+                [0, '#10b981'],      // Dark green (lowest cost)
+                [0.2, '#34d399'],    // Light green
+                [0.4, '#fbbf24'],    // Yellow
+                [0.6, '#fb923c'],    // Orange
+                [0.8, '#f87171'],    // Light red
+                [1, '#dc2626']       // Dark red (highest cost)
+            ],
+            autocolorscale: false,
+            reversescale: false,
+            marker: {
+                line: {
+                    color: '#1e293b',
+                    width: 0.5
+                }
+            },
+            colorbar: {
+                title: {
+                    text: 'Cost Per<br>Capita (USD)',
+                    font: {
+                        color: '#ffffff'
+                    }
+                },
+                tickprefix: '$',
+                tickformat: ',.0f',
+                tickfont: {
+                    color: '#ffffff'
+                },
+                len: 0.7,
+                thickness: 20
+            }
+        }];
+
+        var layout = {
+            geo: {
+                projection: {
+                    type: 'robinson'
+                },
+                showframe: false,
+                showcoastlines: true,
+                coastlinecolor: '#334155',
+                bgcolor: '#0f1419',
+                showland: true,
+                landcolor: '#1e293b',
+                showocean: true,
+                oceancolor: '#0f1419',
+                showcountries: true,
+                countrycolor: '#334155'
+            },
+            paper_bgcolor: '#0f1419',
+            plot_bgcolor: '#0f1419',
+            font: {
+                color: '#ffffff'
+            },
+            margin: {
+                l: 0,
+                r: 0,
+                t: 0,
+                b: 0
+            }
+        };
+
+        var config = {
+            responsive: true,
+            displayModeBar: true,
+            modeBarButtonsToRemove: ['lasso2d', 'select2d'],
+            displaylogo: false
+        };
+
+        Plotly.newPlot('map', data, layout, config);
+    </script>
+</body>
+</html>
